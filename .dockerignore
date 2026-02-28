@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+config/config.json
+output/
+*.log
+.git/
+.github/
+README.md
