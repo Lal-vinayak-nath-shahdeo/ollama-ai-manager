@@ -1,19 +1,12 @@
 import { askOllama } from "../api/ollama.js";
+import { RawTask } from "../core/csvParser.js";
 import {
   TaskClassification,
   TaskClassificationSchema,
   TaskClassificationJsonSchema,
 } from "../schemas/workPackage.schema.js";
 
-interface RawTask {
-  title: string;
-  description: string;
-  type: string;
-  priority: string;
-  labels: string;
-}
-
-interface ClassifiedTask extends RawTask {
+export interface ClassifiedTask extends RawTask {
   classification: TaskClassification;
 }
 
@@ -29,10 +22,12 @@ Title: ${task.title}
 Description: ${task.description}
 Type hint: ${task.type}
 Priority hint: ${task.priority}
-Labels: ${task.labels}
+Labels/Skill: ${task.labels}
+Phase hint from CSV: ${task.phase}
+Rule reference: ${task.ruleReference}
 
 Map it to the correct src/ folder, determine its build phase (1-6),
-check if it's security critical, and identify any blockers.
+check if it is security critical, and identify any blockers.
 
 Respond with strict JSON only.`;
 

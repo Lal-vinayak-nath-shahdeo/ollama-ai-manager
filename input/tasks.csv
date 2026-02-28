@@ -1,0 +1,5 @@
+title,description,type,priority,labels
+Implement Argon2id password hashing,Implement Argon2id password hashing using memoryCost:65536 timeCost:3 parallelism:4 without blocking the event loop,Feature,High,crypto
+JWT signing and verification,Implement JWT signing and verification using RS256 algorithm with rotating keypairs short expiry 15min access 7d refresh,Feature,High,jwt
+Session management system,Implement session management system with refresh token rotation device fingerprinting and Redis session store,Feature,High,session
+Mongoose schema implementation,Implement all Mongoose schemas with strict:true TTL indexes and required field validation,Feature,High,mongoose

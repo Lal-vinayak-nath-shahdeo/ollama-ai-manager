@@ -18,6 +18,48 @@ function createClient(config: OPConfig): AxiosInstance {
   });
 }
 
+// Cache fetched hrefs so we only call the API once per run
+let _typeMap: Record<string, string> | null = null;
+let _priorityMap: Record<string, string> | null = null;
+
+/**
+ * Fetch real type HREFs from your OpenProject instance.
+ * Returns map like { "Task": "/api/v3/types/5", "Bug": "/api/v3/types/1", ... }
+ */
+export async function getTypeMap(config: OPConfig): Promise<Record<string, string>> {
+  if (_typeMap) return _typeMap;
+  const client = createClient(config);
+  const res = await client.get("/types");
+  const elements = res.data._embedded?.elements ?? [];
+  _typeMap = Object.fromEntries(
+    elements.map((t: { name: string; _links: { self: { href: string } } }) => [
+      t.name,
+      t._links.self.href,
+    ])
+  );
+  logger.info(`Loaded ${Object.keys(_typeMap!).length} work package types from OpenProject`);
+  return _typeMap!;
+}
+
+/**
+ * Fetch real priority HREFs from your OpenProject instance.
+ * Returns map like { "Normal": "/api/v3/priorities/8", "High": "/api/v3/priorities/9", ... }
+ */
+export async function getPriorityMap(config: OPConfig): Promise<Record<string, string>> {
+  if (_priorityMap) return _priorityMap;
+  const client = createClient(config);
+  const res = await client.get("/priorities");
+  const elements = res.data._embedded?.elements ?? [];
+  _priorityMap = Object.fromEntries(
+    elements.map((p: { name: string; _links: { self: { href: string } } }) => [
+      p.name,
+      p._links.self.href,
+    ])
+  );
+  logger.info(`Loaded ${Object.keys(_priorityMap!).length} priorities from OpenProject`);
+  return _priorityMap!;
+}
+
 export async function getBacklog(config: OPConfig): Promise<unknown[]> {
   const client = createClient(config);
   const res = await client.get(`/projects/${config.projectId}/work_packages?pageSize=100`);

@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 
+// OpenProject work package types — extended to match authchain CSV
 export const WorkPackageSchema = z.object({
   title: z.string(),
   description: z.string(),
-  type: z.enum(["Bug", "Feature", "Task", "Milestone"]),
+  type: z.enum(["Bug", "Feature", "Task", "Milestone", "Epic", "User Story"]),
   priority: z.enum(["Low", "Normal", "High", "Urgent"]),
   estimatedHours: z.number().int().min(1).max(100),
   assigneeUserId: z.number().int(),
@@ -25,7 +26,7 @@ export const TaskClassificationSchema = z.object({
   folder: z.string(),
   phase: z.number().int().min(1).max(6),
   isSecurityCritical: z.boolean(),
-  suggestedType: z.enum(["Bug", "Feature", "Task", "Milestone"]),
+  suggestedType: z.enum(["Bug", "Feature", "Task", "Milestone", "Epic", "User Story"]),
   suggestedPriority: z.enum(["Low", "Normal", "High", "Urgent"]),
   blockedBy: z.array(z.string()),
 });
