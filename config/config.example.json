@@ -1,0 +1,36 @@
+{
+  "openproject": {
+    "baseUrl": "https://your-openproject.com",
+    "apiKey": "ADMIN_API_KEY",
+    "projectId": 1,
+    "projectIdentifier": "my-project"
+  },
+  "ollama": {
+    "host": "http://192.168.x.x:11434",
+    "planningModel": "qwen3:8b",
+    "classificationModel": "qwen2.5-coder:1.5b",
+    "embeddingModel": "nomic-embed-text:latest",
+    "temperature": 0.2
+  },
+  "sprint": {
+    "name": "Sprint 1",
+    "startDate": "2026-03-01",
+    "endDate": "2026-03-14",
+    "totalCapacityHours": 200,
+    "currentPhase": 1
+  },
+  "developers": [
+    {
+      "name": "Vinayak",
+      "openProjectUserId": 5,
+      "weeklyHours": 40,
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "AWS",
+        "React"
+      ],
+      "leavedays": []
+    }
+  ]
+}
