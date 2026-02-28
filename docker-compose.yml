@@ -1,0 +1,36 @@
+services:
+  openproject-ai-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openproject-ai-manager
+    restart: 'no'
+    network_mode: host
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=256
+    volumes:
+      # All three secret files mounted read-only — never baked into image
+      - /usr/local/share/projects/openproject-ai-manager/config/config.json:/app/config/config.json:ro
+      - /usr/local/share/projects/openproject-ai-manager/.env:/app/.env:ro
+      - /usr/local/share/projects/openproject-ai-manager/config/authchain-context.md:/app/config/authchain-context.md:ro
+      # Input tasks editable without rebuild
+      - /usr/local/share/projects/openproject-ai-manager/input:/app/input:ro
+      # Dry-run output written back to host
+      - /usr/local/share/projects/openproject-ai-manager/output:/app/output
+
+  openproject-ai-manager-dryrun:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openproject-ai-manager-dryrun
+    restart: 'no'
+    network_mode: host
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=256
+    volumes:
+      - /usr/local/share/projects/openproject-ai-manager/config/config.json:/app/config/config.json:ro
+      - /usr/local/share/projects/openproject-ai-manager/.env:/app/.env:ro
+      - /usr/local/share/projects/openproject-ai-manager/config/authchain-context.md:/app/config/authchain-context.md:ro
+      - /usr/local/share/projects/openproject-ai-manager/input:/app/input:ro
+      - /usr/local/share/projects/openproject-ai-manager/output:/app/output
+    command: ['node', 'dist/index.js', '--dry-run']
